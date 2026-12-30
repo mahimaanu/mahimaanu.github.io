@@ -1,0 +1,1070 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Mahima S</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #faf6f0;
+    --surface: #f3ece2;
+    --ink: #2b2118;
+    --muted: #7d6f61;
+    --line: #e5dbcc;
+    --accent: #6d3a5d;
+    --accent-ink: #5a2f4d;
+    --accent-wash: #f1e3ec;
+    --credit: #3e7a4e;
+    --debit: #b0503f;
+    --code-bg: #2a2126;
+    --code-ink: #e8ddd3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1d171b;
+      --surface: #272028;
+      --ink: #ece4da;
+      --muted: #a39588;
+      --line: #3b3139;
+      --accent: #d79cc3;
+      --accent-ink: #e2b3d2;
+      --accent-wash: #3a2a35;
+      --credit: #7fc292;
+      --debit: #e0907e;
+      --code-bg: #141015;
+      --code-ink: #dcd2c7;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1d171b;
+    --surface: #272028;
+    --ink: #ece4da;
+    --muted: #a39588;
+    --line: #3b3139;
+    --accent: #d79cc3;
+    --accent-ink: #e2b3d2;
+    --accent-wash: #3a2a35;
+    --credit: #7fc292;
+    --debit: #e0907e;
+    --code-bg: #141015;
+    --code-ink: #dcd2c7;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 500;
+    line-height: 1.12;
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 0.86em; }
+  .sans { font-family: "Figtree", "Helvetica Neue", Arial, sans-serif; }
+
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+  .wrap-wide { max-width: 56rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  .eyebrow {
+    font-family: "Figtree", sans-serif;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-ink); margin: 0 0 1.2rem;
+  }
+
+  /* ---------- hero ---------- */
+  header.hero { padding: 6rem 0 4.5rem; }
+  h1.headline {
+    font-size: clamp(2.5rem, 6.5vw, 4rem);
+    font-weight: 450;
+    font-optical-sizing: auto;
+    max-width: 18ch;
+  }
+  h1.headline em { font-style: italic; color: var(--accent-ink); }
+  .hero p.lede {
+    font-size: 1.22rem; max-width: 34rem; margin: 1.8rem 0 0; color: var(--muted);
+  }
+  .hero-links {
+    display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin-top: 2.4rem;
+    font-family: "Figtree", sans-serif; font-size: 0.92rem; font-weight: 500;
+  }
+  .hero-rule { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+  /* ---------- sections ---------- */
+  section { padding: 4.5rem 0; }
+  section + section, section + footer, header.hero + section { border-top: 1px solid var(--line); }
+  h2 { font-size: 2.1rem; margin-bottom: 0.5rem; }
+  h2 em { font-style: italic; color: var(--accent-ink); }
+  .sec-intro { color: var(--muted); max-width: 36rem; margin: 0.6rem 0 0; }
+
+  /* ---------- demo ---------- */
+  .demo { margin-top: 2.4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 760px) { .demo { grid-template-columns: 1fr; } }
+  .demo-pane { display: flex; flex-direction: column; gap: 0.7rem; }
+  .demo-label {
+    font-family: "Figtree", sans-serif; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  }
+  .gen-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 1rem; }
+  @media (max-width: 420px) { .gen-form { grid-template-columns: 1fr; } }
+  .gen-form label { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; font-family: "Figtree", sans-serif; font-size: 0.82rem; color: var(--muted); }
+  .gen-form .full { grid-column: 1 / -1; }
+  .gen-form input, .gen-form select {
+    width: 100%; min-width: 0; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--ink); font-family: "Figtree", sans-serif; font-size: 1rem;
+  }
+  textarea#mt-in, textarea#gen-out {
+    width: 100%; min-height: 19rem; resize: vertical;
+    background: var(--code-bg); color: var(--code-ink);
+    border: 1px solid var(--line); border-radius: 10px;
+    font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; line-height: 1.6;
+    padding: 1rem;
+  }
+  .demo-actions { display: flex; gap: 0.7rem; }
+  button {
+    font-family: "Figtree", sans-serif; font-size: 0.92rem; font-weight: 600;
+    padding: 0.55rem 1.3rem; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--accent-ink); background: var(--accent-ink); color: var(--paper);
+  }
+  button.ghost { background: transparent; color: var(--accent-ink); }
+  button:hover { filter: brightness(1.12); }
+  #mt-out { display: flex; flex-direction: column; gap: 1rem; }
+  .parsed-head {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1rem 1.1rem; font-size: 0.92rem;
+  }
+  .parsed-head dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; margin: 0; }
+  .parsed-head dt { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: var(--muted); padding-top: 3px; }
+  .parsed-head dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-family: "Figtree", sans-serif; font-size: 0.88rem; }
+  .txn-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table.txn { border-collapse: collapse; width: 100%; font-size: 0.86rem; font-family: "Figtree", sans-serif; }
+  table.txn th {
+    text-align: left; font-weight: 600;
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--line);
+    background: var(--surface); white-space: nowrap;
+  }
+  table.txn td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.txn tr:last-child td { border-bottom: none; }
+  td.amt { font-variant-numeric: tabular-nums; font-family: "IBM Plex Mono", monospace; white-space: nowrap; }
+  .cr { color: var(--credit); font-weight: 600; }
+  .dr { color: var(--debit); font-weight: 600; }
+  .parse-err {
+    border: 1px solid var(--debit); border-radius: 10px; padding: 0.85rem 1.1rem;
+    font-family: "Figtree", sans-serif; font-size: 0.9rem; color: var(--debit);
+  }
+  .demo-hint { font-size: 0.95rem; color: var(--muted); font-style: italic; }
+
+  /* ---------- case studies ---------- */
+  article.case { padding: 3rem 0; }
+  article.case + article.case { border-top: 1px solid var(--line); }
+  .case-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.4rem; }
+  .chip {
+    font-family: "Figtree", sans-serif; font-size: 0.76rem; font-weight: 500;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 0.2rem 0.75rem; color: var(--muted); background: var(--surface);
+  }
+  .chip.role { border-color: transparent; color: var(--accent-ink); background: var(--accent-wash); font-weight: 600; }
+  article.case h3 { font-size: 1.65rem; }
+  article.case h4 {
+    font-family: "Newsreader", serif; font-style: italic; font-weight: 500;
+    font-size: 1.08rem; color: var(--accent-ink);
+    margin: 1.8rem 0 0.4rem;
+  }
+  article.case p { max-width: 40rem; margin: 0.6rem 0; }
+  .tabs { display: flex; gap: 1.6rem; margin-top: 1.6rem; border-bottom: 1px solid var(--line); }
+  .tabs button {
+    background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0;
+    margin-bottom: -1px; padding: 0.6rem 0; color: var(--muted);
+  }
+  .tabs button:hover { filter: none; color: var(--ink); }
+  .tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+  .panel[hidden] { display: none; }
+  .panel-more { border-top: 1px solid var(--line); }
+  .fig-scroll svg { min-width: 38rem; }
+  .dot { fill: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .dot { display: none; } }
+  figure { margin: 1.8rem 0; }
+  figure svg { max-width: 100%; height: auto; display: block; color: var(--ink); }
+  figcaption { font-size: 0.95rem; color: var(--muted); margin-top: 0.6rem; font-style: italic; max-width: 40rem; }
+  .fig-scroll { overflow-x: auto; }
+  .case-links { font-family: "Figtree", sans-serif; font-size: 0.92rem; font-weight: 500; }
+
+  /* ---------- lab ---------- */
+  .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; margin-top: 2rem; }
+  .lab-card {
+    border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.4rem;
+    background: var(--surface); display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .lab-card h3 { font-size: 1.25rem; }
+  .lab-card p { margin: 0; font-size: 0.98rem; color: var(--muted); }
+  .status {
+    align-self: flex-start; font-family: "Figtree", sans-serif; font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent-ink); background: var(--accent-wash);
+    border-radius: 999px; padding: 0.2rem 0.7rem;
+  }
+
+  /* ---------- experience / skills ---------- */
+  .xp { margin-top: 2rem; display: grid; gap: 2rem; }
+  .xp-item { display: grid; grid-template-columns: 10rem 1fr; gap: 1.4rem; }
+  @media (max-width: 640px) { .xp-item { grid-template-columns: 1fr; gap: 0.3rem; } }
+  .xp-when { font-family: "Figtree", sans-serif; font-size: 0.82rem; font-weight: 500; color: var(--muted); padding-top: 0.45rem; }
+  .xp-item h3 { font-size: 1.3rem; }
+  .xp-item .org { font-family: "Figtree", sans-serif; font-size: 0.92rem; color: var(--muted); margin: 0.2rem 0 0.5rem; }
+  .xp-item ul { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 1.02rem; max-width: 38rem; }
+  .xp-item li { margin: 0.45rem 0; }
+  .xp-item li::marker { color: var(--accent); }
+
+  .skills { margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.6rem 2.2rem; }
+  .skills h3 {
+    font-family: "Figtree", sans-serif; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .skills p { margin: 0; font-family: "Figtree", sans-serif; font-size: 0.95rem; line-height: 1.75; }
+
+  .certs { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+  .cert {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+    padding: 0.8rem 1.1rem; font-family: "Figtree", sans-serif; font-size: 0.92rem; font-weight: 600;
+  }
+  .cert span { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+
+  footer { padding: 4.5rem 0 5rem; border-top: 1px solid var(--line); }
+  footer h2 { font-size: 2.1rem; }
+  footer p { max-width: 34rem; }
+  footer .fin {
+    margin-top: 2.5rem; color: var(--muted); font-style: italic; font-size: 0.98rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-in { animation: rise 0.7s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+
+<header class="hero">
+  <div class="wrap-wide hero-in">
+    <p class="eyebrow">Mahima S · Full-stack &amp; GenAI engineer</p>
+    <h1 class="headline">I build <em>payment systems</em> and AI voice agents.</h1>
+    <p class="lede">Seven years of Java &amp; Spring Boot across treasury banking, SWIFT messaging, and PKI for medical IoT.</p>
+    <div class="hero-links">
+      <a href="mailto:mahimaanu9803@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mahima-sathiyanarayanan/">LinkedIn</a>
+      <a href="https://github.com/mahimaanu">GitHub</a>
+      <a href="https://pypi.org/project/swiftlib/">swiftlib on PyPI</a>
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap-wide">
+    <p class="eyebrow">Try it live</p>
+    <h2>Parse or generate a <em>SWIFT message</em></h2>
+    <p class="sec-intro">I published <a href="https://pypi.org/project/swiftlib/">swiftlib</a>, an open-source Python library for SWIFT messages. This is a small JavaScript version of it: parse any MT or ISO 20022 message, or fill in a payment and generate one. Nothing leaves the page.</p>
+
+    <div class="tabs" role="tablist" aria-label="Live demo">
+      <button type="button" role="tab" id="tab-parse" aria-controls="demo-parse" aria-selected="true">Parse</button>
+      <button type="button" role="tab" id="tab-generate" aria-controls="demo-generate" aria-selected="false" tabindex="-1">Generate</button>
+    </div>
+
+    <div class="demo panel" id="demo-parse" role="tabpanel" aria-labelledby="tab-parse">
+      <div class="demo-pane">
+        <span class="demo-label">Raw message in</span>
+        <textarea id="mt-in" spellcheck="false" aria-label="SWIFT MT or ISO 20022 message input"></textarea>
+        <div class="demo-actions">
+          <button id="btn-parse" type="button">Parse message</button>
+          <button id="btn-sample" type="button" class="ghost">Load sample</button>
+        </div>
+      </div>
+      <div class="demo-pane">
+        <span class="demo-label">Parsed fields out</span>
+        <div id="mt-out"><p class="demo-hint">Load the sample and hit “Parse message” to see the decoded fields.</p></div>
+      </div>
+    </div>
+
+    <div class="demo panel" id="demo-generate" role="tabpanel" aria-labelledby="tab-generate" hidden>
+      <div class="demo-pane">
+        <span class="demo-label">Payment details in</span>
+        <div class="gen-form">
+          <label class="full">Message type
+            <select id="g-type"><option value="mt103">MT103 (SWIFT MT)</option><option value="pain001">pain.001 (ISO 20022)</option></select></label>
+          <label>Reference<input id="g-ref" maxlength="16" value="INV20261230A"></label>
+          <label>Value date<input id="g-date" type="date"></label>
+          <label>Currency<input id="g-ccy" maxlength="3" value="USD"></label>
+          <label>Amount<input id="g-amt" inputmode="decimal" value="12500.75"></label>
+          <label>Sender name<input id="g-dn" maxlength="70" value="ACME CORP"></label>
+          <label>Sender account<input id="g-da" maxlength="34" value="123456789"></label>
+          <label>Sender bank BIC<input id="g-db" maxlength="11" value="DEMOUS33"></label>
+          <label>Receiver bank BIC<input id="g-cb" maxlength="11" value="TESTINBB"></label>
+          <label>Receiver name<input id="g-cn" maxlength="70" value="GLOBEX LTD"></label>
+          <label>Receiver account<input id="g-ca" maxlength="34" value="987654321"></label>
+          <label>Payment note<input id="g-note" maxlength="140" value="INVOICE 4471"></label>
+          <label>Charges
+            <select id="g-chg"><option value="SHA">Shared</option><option value="OUR">Sender pays</option><option value="BEN">Receiver pays</option></select></label>
+        </div>
+        <div class="demo-actions"><button id="btn-gen" type="button">Generate message</button></div>
+      </div>
+      <div class="demo-pane">
+        <span class="demo-label">Raw message out</span>
+        <textarea id="gen-out" readonly spellcheck="false" aria-label="Generated message"></textarea>
+        <div id="gen-err" class="parse-err" role="alert" hidden></div>
+        <div class="demo-actions"><button id="btn-roundtrip" type="button" class="ghost">Parse this message</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap-wide">
+    <p class="eyebrow">Selected work</p>
+    <h2>Projects</h2>
+
+    <div class="tabs" role="tablist" aria-label="Projects">
+      <button type="button" role="tab" id="tab-company" data-group="company" aria-controls="panel-company" aria-selected="true">Company projects</button>
+      <button type="button" role="tab" id="tab-personal" data-group="personal" aria-controls="panel-personal panel-personal-more" aria-selected="false" tabindex="-1">Personal projects</button>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+      </defs>
+    </svg>
+
+    <div class="panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal" data-group="personal" hidden>
+    <article class="case">
+      <h3>swiftlib: SWIFT MT &amp; ISO 20022 in Python</h3>
+      <div class="case-meta">
+        <span class="chip role">Open source · Author · On PyPI</span>
+        <span class="chip">Python</span><span class="chip">pydantic</span><span class="chip">SWIFT MT</span><span class="chip">ISO 20022</span><span class="chip">MIT</span>
+      </div>
+      <p>Parses and generates ten SWIFT MT message types plus ISO 20022 XML as typed, validated Python models. It also converts between the two formats, which banks need as they migrate from MT to ISO 20022.</p>
+
+      <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 760 180" role="img" aria-label="swiftlib converts SWIFT MT messages to ISO 20022 and back through typed Python models, and can also output JSON or dicts.">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="20" y="25" width="190" height="64" rx="10"/>
+            <rect x="285" y="25" width="190" height="64" rx="10" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="550" y="25" width="190" height="64" rx="10"/>
+            <rect x="285" y="130" width="190" height="40" rx="10"/>
+            <path d="M210 57 L 285 57" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <path d="M475 57 L 550 57" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <path d="M380 89 L 380 130" marker-end="url(#arr)"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="12" fill="currentColor" text-anchor="middle">
+            <text x="115" y="53">SWIFT MT</text>
+            <text x="115" y="71" font-size="10" opacity="0.7">MT103 · MT202 · MT940 · MT700</text>
+            <text x="380" y="53">swiftlib</text>
+            <text x="380" y="71" font-size="10" opacity="0.7">typed, validated models</text>
+            <text x="645" y="53">ISO 20022</text>
+            <text x="645" y="71" font-size="10" opacity="0.7">pain.001 · camt.053 · pacs.008</text>
+            <text x="380" y="154">JSON · dict</text>
+          </g>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M210 57 L285 57"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M475 57 L550 57"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" begin="-0.6s" repeatCount="indefinite" path="M380 89 L380 130"/></circle>
+        </svg>
+        </div>
+      </figure>
+      <p class="case-links"><a href="https://github.com/mahimaanu/swiftlib">github.com/mahimaanu/swiftlib</a> &nbsp;·&nbsp; <a href="https://pypi.org/project/swiftlib/">pypi.org/project/swiftlib</a></p>
+    </article>
+
+    <article class="case">
+      <h3>Tenderly: AI tender evaluation for procurement</h3>
+      <div class="case-meta">
+        <span class="chip role">Personal project · Full stack</span>
+        <span class="chip">FastAPI</span><span class="chip">Next.js</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span>
+      </div>
+      <p>Checking every government bid by hand is slow and inconsistent. Tenderly reads the bid documents, assesses eligibility against the tender's criteria, and generates the evaluation report.</p>
+
+      <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 760 160" role="img" aria-label="Tender criteria and bid documents go into an AI evaluation engine, which produces an evaluation report.">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="20" y="20" width="190" height="46" rx="10"/>
+            <rect x="20" y="94" width="190" height="46" rx="10"/>
+            <rect x="295" y="46" width="190" height="68" rx="10" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="570" y="57" width="170" height="46" rx="10"/>
+            <path d="M210 43 C 255 43, 255 70, 295 70" marker-end="url(#arr)"/>
+            <path d="M210 117 C 255 117, 255 90, 295 90" marker-end="url(#arr)"/>
+            <path d="M485 80 L 570 80" marker-end="url(#arr)"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="12" fill="currentColor" text-anchor="middle">
+            <text x="115" y="47">Tender criteria</text>
+            <text x="115" y="121">Bid documents</text>
+            <text x="390" y="76">AI evaluation</text>
+            <text x="390" y="94" font-size="10" opacity="0.7">checks eligibility</text>
+            <text x="655" y="84">Evaluation report</text>
+          </g>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M210 43 C255 43 255 70 295 70"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite" path="M210 117 C255 117 255 90 295 90"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" path="M485 80 L570 80"/></circle>
+        </svg>
+        </div>
+      </figure>
+      <p class="case-links"><a href="https://github.com/mahimaanu/Tenderly">github.com/mahimaanu/Tenderly</a></p>
+    </article>
+
+    <article class="case">
+      <h3>PitchPerfect: voice AI that sells in 9 Indian languages</h3>
+      <div class="case-meta">
+        <span class="chip role">Hackathon · Team project · Live demo</span>
+        <span class="chip">Pipecat</span><span class="chip">Twilio</span><span class="chip">ElevenLabs</span><span class="chip">LLM · vLLM</span><span class="chip">FastAPI</span><span class="chip">Next.js</span>
+      </div>
+      <p>Upload a list of leads and the agent calls each one in their own language, handles objections, and scores the call HOT, WARM or COLD.</p>
+
+      <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 760 230" role="img" aria-label="A lead's phone call flows through Twilio media streams into a Pipecat voice agent running speech-to-text, an LLM, and text-to-speech in a loop; the agent posts a scored call summary to the FastAPI backend and Next.js console.">
+          <defs>
+            <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="20" y="35" width="140" height="60" rx="10"/>
+            <rect x="240" y="35" width="130" height="60" rx="10"/>
+            <rect x="450" y="25" width="290" height="80" rx="10" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="450" y="160" width="290" height="50" rx="10"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="12" fill="currentColor">
+            <text x="90" y="62" text-anchor="middle">Lead's phone</text>
+            <text x="90" y="80" text-anchor="middle" font-size="10" opacity="0.7">any of 9 languages</text>
+            <text x="305" y="62" text-anchor="middle">Twilio</text>
+            <text x="305" y="80" text-anchor="middle" font-size="10" opacity="0.7">media streams</text>
+            <text x="595" y="52" text-anchor="middle">Voice agent · Pipecat</text>
+            <text x="595" y="72" text-anchor="middle" font-size="10" opacity="0.7">STT → LLM → TTS, streaming</text>
+            <text x="595" y="88" text-anchor="middle" font-size="10" opacity="0.7">ElevenLabs · Kimi via vLLM</text>
+            <text x="595" y="183" text-anchor="middle">FastAPI + Next.js console</text>
+            <text x="595" y="199" text-anchor="middle" font-size="10" opacity="0.7">transcripts · funnel · KPIs</text>
+          </g>
+          <g stroke="currentColor" stroke-width="1.2" fill="none">
+            <path d="M160 65 L 240 65" marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+            <path d="M370 65 L 450 65" marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+            <path d="M595 105 L 595 160" marker-end="url(#arr3)"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="10" fill="currentColor" opacity="0.75">
+            <text x="200" y="55" text-anchor="middle">call audio</text>
+            <text x="410" y="55" text-anchor="middle">WebSocket</text>
+            <text x="610" y="137" text-anchor="start">summary + HOT/WARM/COLD</text>
+          </g>
+          <circle class="dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="M160 65 L240 65"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-0.5s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="M370 65 L450 65"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite" path="M595 105 L595 160"/></circle>
+        </svg>
+        </div>
+      </figure>
+      <p class="case-links"><a href="https://pitchperfect-rupeezy.vercel.app/">Live demo</a> &nbsp;·&nbsp; <a href="https://github.com/rajagurunath/pitchperfect-rupeezy">github.com/rajagurunath/pitchperfect-rupeezy</a></p>
+    </article>
+
+    </div>
+
+    <div class="panel" id="panel-company" role="tabpanel" aria-labelledby="tab-company" data-group="company">
+    <article class="case">
+      <h3>Treasury backbone at a bank</h3>
+      <div class="case-meta">
+        <span class="chip role">Software Engineer II · First Citizens India</span>
+        <span class="chip">Spring Boot</span><span class="chip">Kafka</span><span class="chip">OpenShift</span><span class="chip">AWS</span><span class="chip">SWIFT · ISO 20022</span><span class="chip">NACHA · ACH</span><span class="chip">ETL</span>
+      </div>
+      <p>Java microservices that keep the bank's cash, liquidity and instrument positions correct as transactions stream in. Messages that fail to parse raise an alert and can be replayed, instead of getting lost in a log. I worked with Calypso, Quantum, Wall Street Systems and several other treasury management applications.</p>
+
+      <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 760 335" role="img" aria-label="Wires, deposits, loans and FX rates flow through Kafka into treasury services, which exchange messages with the SWIFT network and post to the ledger. The same services cover NACHA files for ACH tax payments, cash projections, opening and closing partner bank accounts, the Calypso and Quantum treasury systems, and transactions from Wall Street Systems and several other treasury management applications.">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="20" y="30" width="150" height="46" rx="10"/>
+            <rect x="20" y="96" width="150" height="46" rx="10"/>
+            <rect x="20" y="162" width="150" height="46" rx="10"/>
+            <rect x="240" y="96" width="120" height="46" rx="10" stroke-dasharray="4 3"/>
+            <rect x="430" y="82" width="170" height="74" rx="10" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="640" y="36" width="100" height="46" rx="10"/>
+            <rect x="640" y="156" width="100" height="46" rx="10"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="12" fill="currentColor">
+            <text x="95" y="57" text-anchor="middle">Wires &amp; transfers</text>
+            <text x="95" y="123" text-anchor="middle">Deposits &amp; loans</text>
+            <text x="95" y="189" text-anchor="middle">FX rates</text>
+            <text x="300" y="123" text-anchor="middle">Kafka</text>
+            <text x="515" y="113" text-anchor="middle">Treasury services</text>
+            <text x="515" y="130" text-anchor="middle" font-size="10" opacity="0.7">Spring Boot · OpenShift</text>
+            <text x="690" y="63" text-anchor="middle">SWIFT net</text>
+            <text x="690" y="183" text-anchor="middle">Ledger</text>
+          </g>
+          <g stroke="currentColor" stroke-width="1.2" fill="none">
+            <path d="M170 53 C 210 53, 210 110, 240 112" marker-end="url(#arr)"/>
+            <path d="M170 119 L 240 119" marker-end="url(#arr)"/>
+            <path d="M170 185 C 210 185, 210 128, 240 126" marker-end="url(#arr)"/>
+            <path d="M360 119 L 430 119" marker-end="url(#arr)"/>
+            <path d="M600 100 C 622 95, 622 70, 640 64" marker-end="url(#arr)"/>
+            <path d="M640 70 C 624 76, 624 98, 602 106" marker-end="url(#arr)"/>
+            <path d="M600 140 C 622 146, 622 170, 640 176" marker-end="url(#arr)"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="10" fill="currentColor" opacity="0.75">
+            <text x="395" y="110" text-anchor="middle">consumes</text>
+            <text x="612" y="48" text-anchor="middle">MT / ISO 20022</text>
+            <text x="632" y="165" text-anchor="end">posts</text>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M515 156 L 515 240 M84 240 L 676 240"/>
+            <path d="M84 240 L 84 268" marker-end="url(#arr)"/>
+            <path d="M232 240 L 232 268" marker-end="url(#arr)"/>
+            <path d="M380 240 L 380 268" marker-end="url(#arr)"/>
+            <path d="M528 240 L 528 268" marker-end="url(#arr)"/>
+            <path d="M676 240 L 676 268" marker-end="url(#arr)"/>
+            <rect x="20" y="268" width="128" height="54" rx="10"/>
+            <rect x="168" y="268" width="128" height="54" rx="10"/>
+            <rect x="316" y="268" width="128" height="54" rx="10"/>
+            <rect x="464" y="268" width="128" height="54" rx="10"/>
+            <rect x="612" y="268" width="128" height="54" rx="10"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="12" fill="currentColor" text-anchor="middle">
+            <text x="84" y="291">NACHA files</text>
+            <text x="84" y="308" font-size="10" opacity="0.7">ACH tax payments</text>
+            <text x="232" y="291">Cash projections</text>
+            <text x="232" y="308" font-size="10" opacity="0.7">inflows · outflows</text>
+            <text x="380" y="291">Partner banks</text>
+            <text x="380" y="308" font-size="10" opacity="0.7">open · close accounts</text>
+            <text x="528" y="291">Treasury systems</text>
+            <text x="528" y="308" font-size="10" opacity="0.7">Calypso · Quantum</text>
+            <text x="676" y="291">Wall Street Systems</text>
+            <text x="676" y="308" font-size="10" opacity="0.7">+ other treasury apps</text>
+          </g>
+          <circle class="dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M170 53 C210 53 210 110 240 112"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite" path="M170 119 L240 119"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite" path="M170 185 C210 185 210 128 240 126"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="1.5s" repeatCount="indefinite" path="M360 119 L430 119"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M600 100 C622 95 622 70 640 64"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M600 140 C622 146 622 170 640 176"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M515 156 L515 240 L84 240 L84 268"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="5s" begin="-1s" repeatCount="indefinite" path="M515 156 L515 240 L232 240 L232 268"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="5s" begin="-2s" repeatCount="indefinite" path="M515 156 L515 240 L380 240 L380 268"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="5s" begin="-3s" repeatCount="indefinite" path="M515 156 L515 240 L528 240 L528 268"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="5s" begin="-4s" repeatCount="indefinite" path="M515 156 L515 240 L676 240 L676 268"/></circle>
+        </svg>
+        </div>
+      </figure>
+
+      <p>I also built a configurable ETL framework: each new integration is set up from a UI, with no code change. The ones below are just examples, and custom logic can be plugged in for anything the UI doesn't cover yet.</p>
+
+      <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 760 260" role="img" aria-label="An integration is configured in a UI, with optional custom code snippets, and the ETL framework runs it. Examples include REST APIs, file transfers, database operations and reports, plus any other custom configuration.">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="20" y="98" width="180" height="64" rx="10"/>
+            <rect x="285" y="98" width="180" height="64" rx="10" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="285" y="206" width="180" height="44" rx="10"/>
+            <rect x="560" y="10" width="180" height="40" rx="10"/>
+            <rect x="560" y="60" width="180" height="40" rx="10"/>
+            <rect x="560" y="110" width="180" height="40" rx="10"/>
+            <rect x="560" y="160" width="180" height="40" rx="10"/>
+            <rect x="560" y="210" width="180" height="40" rx="10" stroke="var(--accent)" stroke-dasharray="4 3"/>
+            <path d="M200 130 L 285 130" marker-end="url(#arr)"/>
+            <path d="M375 206 L 375 162" marker-end="url(#arr)"/>
+            <path d="M465 114 C 515 114, 515 30, 560 30" marker-end="url(#arr)"/>
+            <path d="M465 122 C 515 122, 515 80, 560 80" marker-end="url(#arr)"/>
+            <path d="M465 130 L 560 130" marker-end="url(#arr)"/>
+            <path d="M465 138 C 515 138, 515 180, 560 180" marker-end="url(#arr)"/>
+            <path d="M465 146 C 515 146, 515 230, 560 230" marker-end="url(#arr)"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="12" fill="currentColor" text-anchor="middle">
+            <text x="110" y="126">Configure in the UI</text>
+            <text x="110" y="144" font-size="10" opacity="0.7">no code change</text>
+            <text x="375" y="126">ETL framework</text>
+            <text x="375" y="144" font-size="10" opacity="0.7">runs the integration</text>
+            <text x="375" y="225">Custom code snippets</text>
+            <text x="375" y="241" font-size="10" opacity="0.7">optional, for special cases</text>
+            <text x="650" y="34">REST APIs</text>
+            <text x="650" y="84">File transfers</text>
+            <text x="650" y="134">Database operations</text>
+            <text x="650" y="184">Reports</text>
+            <text x="650" y="234">+ other custom configs</text>
+          </g>
+          <circle class="dot" r="4"><animateMotion dur="1.5s" repeatCount="indefinite" path="M200 130 L285 130"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M375 206 L375 162"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M465 114 C515 114 515 30 560 30"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-0.6s" repeatCount="indefinite" path="M465 122 C515 122 515 80 560 80"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-1.2s" repeatCount="indefinite" path="M465 130 L560 130"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-1.8s" repeatCount="indefinite" path="M465 138 C515 138 515 180 560 180"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-2.4s" repeatCount="indefinite" path="M465 146 C515 146 515 230 560 230"/></circle>
+        </svg>
+        </div>
+      </figure>
+    </article>
+
+    <article class="case">
+      <h3>PKI for 100k-scale medical IoT</h3>
+      <div class="case-meta">
+        <span class="chip role">Software Engineer · Virtusa, for Fresenius Medical Care</span>
+        <span class="chip">PKI</span><span class="chip">X.509</span><span class="chip">OpenSSL</span><span class="chip">Spring Boot</span>
+      </div>
+      <p>Dialysis machines have to prove who they are before they connect. I built the certificate management that gives every gateway its own identity, and lets a compromised one be cut off without touching the rest.</p>
+
+      <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 760 195" role="img" aria-label="An Entrust certificate authority feeds a certificate service, which issues X.509 certificates to gateway devices. One compromised gateway is revoked while the others stay connected.">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="20" y="68" width="150" height="60" rx="10"/>
+            <rect x="250" y="68" width="180" height="60" rx="10" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="550" y="15" width="190" height="44" rx="10"/>
+            <rect x="550" y="76" width="190" height="44" rx="10"/>
+            <rect x="550" y="137" width="190" height="44" rx="10" stroke="var(--debit)" stroke-dasharray="4 3"/>
+            <path d="M170 98 L 250 98" marker-end="url(#arr)"/>
+            <path d="M430 90 C 495 90, 495 37, 550 37" marker-end="url(#arr)"/>
+            <path d="M430 98 L 550 98" marker-end="url(#arr)"/>
+            <path d="M430 106 C 495 106, 495 159, 550 159" stroke="var(--debit)" stroke-dasharray="4 3"/>
+            <path d="M486 126 L 498 138 M498 126 L 486 138" stroke="var(--debit)" stroke-width="2"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="12" fill="currentColor" text-anchor="middle">
+            <text x="95" y="102">Entrust CA</text>
+            <text x="340" y="94">Certificate service</text>
+            <text x="340" y="112" font-size="10" opacity="0.7">issue · rotate · revoke</text>
+            <text x="645" y="41">Gateway · trusted</text>
+            <text x="645" y="102">Gateway · trusted</text>
+            <text x="645" y="163" fill="var(--debit)">Gateway · revoked</text>
+            <text x="440" y="40" font-size="10" opacity="0.75">X.509 certificates</text>
+          </g>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M170 98 L250 98"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite" path="M430 90 C495 90 495 37 550 37"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" path="M430 98 L550 98"/></circle>
+        </svg>
+        </div>
+      </figure>
+    </article>
+
+    </div>
+
+    <div class="panel panel-more" id="panel-personal-more" role="tabpanel" aria-labelledby="tab-personal" data-group="personal" hidden>
+    <article class="case">
+      <h3>PhonicEye: the visual world, as audio</h3>
+      <div class="case-meta">
+        <span class="chip role">College capstone · Team of 3</span>
+        <span class="chip">TensorFlow</span><span class="chip">OpenCV</span><span class="chip">Flask</span><span class="chip">Android</span>
+      </div>
+      <p>An aid for visually impaired people: speak a command and hear what's around you. The phone takes the picture, a server detects the objects, and the answer is read aloud.</p>
+
+      <figure>
+        <div class="fig-scroll">
+        <svg viewBox="0 0 760 150" role="img" aria-label="A voice command makes the Android app send a captured image through a Flask server to a TensorFlow detection server; the detected objects return as JSON and are spoken aloud on the phone.">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="20" y="35" width="170" height="70" rx="10"/>
+            <rect x="300" y="35" width="160" height="70" rx="10"/>
+            <rect x="550" y="35" width="190" height="70" rx="10" stroke="var(--accent)" stroke-width="1.8"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="12" fill="currentColor">
+            <text x="105" y="62" text-anchor="middle">Android app</text>
+            <text x="105" y="80" text-anchor="middle" font-size="10" opacity="0.7">voice in · camera · TTS out</text>
+            <text x="380" y="62" text-anchor="middle">Flask server</text>
+            <text x="380" y="80" text-anchor="middle" font-size="10" opacity="0.7">decode · orchestrate</text>
+            <text x="645" y="58" text-anchor="middle">Detection server</text>
+            <text x="645" y="76" text-anchor="middle" font-size="10" opacity="0.7">TensorFlow · OpenCV</text>
+            <text x="645" y="92" text-anchor="middle" font-size="10" opacity="0.7">RPN → ROI → softmax</text>
+          </g>
+          <g stroke="currentColor" stroke-width="1.2" fill="none">
+            <path d="M190 55 L 300 55" marker-end="url(#arr2)"/>
+            <path d="M460 55 L 550 55" marker-end="url(#arr2)"/>
+            <path d="M550 88 L 460 88" marker-end="url(#arr2)"/>
+            <path d="M300 88 L 190 88" marker-end="url(#arr2)"/>
+          </g>
+          <g font-family="Figtree, sans-serif" font-size="10" fill="currentColor" opacity="0.75">
+            <text x="245" y="47" text-anchor="middle">Base64 image</text>
+            <text x="505" y="47" text-anchor="middle">NumPy array</text>
+            <text x="505" y="103" text-anchor="middle">JSON objects</text>
+            <text x="245" y="103" text-anchor="middle">object list → TTS</text>
+          </g>
+          <circle class="dot" r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M190 55 L300 55"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-2.2s" repeatCount="indefinite" path="M460 55 L550 55"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite" path="M550 88 L460 88"/></circle>
+          <circle class="dot" r="4"><animateMotion dur="3s" begin="-0.7s" repeatCount="indefinite" path="M300 88 L190 88"/></circle>
+        </svg>
+        </div>
+      </figure>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap-wide">
+    <h2>Experience</h2>
+    <div class="xp">
+      <div class="xp-item">
+        <div class="xp-when">Dec 2021 to present</div>
+        <div>
+          <h3>Software Engineer II</h3>
+          <p class="org">First Citizens India (formerly Silicon Valley Bank)</p>
+          <ul>
+            <li>Built ACH tax payments to multiple U.S. state tax authorities: millions of transactions a year with 99.9%+ straight-through processing.</li>
+            <li>Architected a no-code ETL framework that cut the effort for each new integration by about 70%.</li>
+            <li>Built real-time account opening and closing workflows, cutting turnaround from days to near real time.</li>
+            <li>Developed SWIFT MT and ISO 20022 integrations for payments, bank statements and account requests.</li>
+            <li>Developed cash projections that forecast the bank's daily inflows and outflows.</li>
+            <li>Built Spring Boot APIs and reusable React/Next.js components for internal banking dashboards.</li>
+            <li>Secured services with SAML 2.0, OAuth 2.0 and Apigee, and ran them on OpenShift, AWS and Terraform.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xp-item">
+        <div class="xp-when">May 2019 to Nov 2021</div>
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="org">Virtusa · client Fresenius Medical Care</p>
+          <ul>
+            <li>Managed PKI with Entrust CA to secure medical IoT gateway devices.</li>
+            <li>Implemented certificate management, encryption and digital signatures in a Spring Boot application.</li>
+            <li>Developed new Thingworx IoT dashboard features in JavaScript.</li>
+            <li>Improved response times by tuning SQL queries and removing redundant calls.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="toolbox">
+  <div class="wrap-wide">
+    <p class="eyebrow">Toolbox</p>
+    <h2>What I <em>reach for</em></h2>
+    <div class="skills">
+      <div><h3>Languages &amp; frameworks</h3><p>Java 8/11/17 · Spring Boot · Python · FastAPI · C# / ASP.NET Core · JavaScript · Next.js · SQL</p></div>
+      <div><h3>Security</h3><p>OAuth 2.0 · JWT · SAML 2.0 · PKI · X.509 · OpenSSL · RSA · digital signatures</p></div>
+      <div><h3>Cloud &amp; delivery</h3><p>AWS (IAM, S3, CloudWatch, Step Functions, Secrets Manager) · OpenShift · Docker · Terraform · Jenkins</p></div>
+      <div><h3>Data &amp; messaging</h3><p>Kafka · JMS/ActiveMQ · PostgreSQL · Oracle · MS SQL Server · Splunk · ELK</p></div>
+      <div><h3>AI &amp; GenAI</h3><p>LLM integration · voice agents (Pipecat, Twilio, ElevenLabs) · vLLM · TensorFlow · OpenCV</p></div>
+    </div>
+    <div class="certs">
+      <div class="cert">AWS Certified Solutions Architect<span>Associate</span></div>
+      <div class="cert">Talend Certified Developer<span>Data integration</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap-wide">
+    <h2>Contact</h2>
+    <p>I'm open to full-stack roles in fintech, infrastructure, and security. You can reach me at <a href="mailto:mahimaanu9803@gmail.com">mahimaanu9803@gmail.com</a> or on <a href="https://www.linkedin.com/in/mahima-sathiyanarayanan/">LinkedIn</a>.</p>
+    <p class="fin">Mahima S</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var SAMPLE = [
+    '{1:F01BOFAUS3NAXXX8251000001}{2:I942CITIUS33XXXXN}{4:',
+    ':20:TREAS20261222A1',
+    ':25:40123456789012',
+    ':28C:00256/001',
+    ':34F:USD0,',
+    ':13D:2612221530+0530',
+    ':61:2612221222C48750,00NTRFNONREF//FT26356001',
+    ':86:INCOMING WIRE ACME CORP INVOICE 4471',
+    ':61:2612221222D1200,50NCHGCHARGES//FT26356002',
+    ':86:CORRESPONDENT BANK CHARGES',
+    ':61:2612221222C125000,00NTRFCUST556//FT26356003',
+    ':86:CLIENT FUNDING GLOBEX LTD',
+    ':90D:1/1200,50',
+    ':90C:2/173750,00',
+    '-}'
+  ].join('\n');
+
+  var TAG_NAMES = {
+    '20': 'Transaction reference', '21': 'Related reference', '25': 'Account',
+    '28C': 'Statement / sequence no.', '34F': 'Floor limit', '13D': 'Statement date & time',
+    '90D': 'Debit entries (count/sum)', '90C': 'Credit entries (count/sum)', '62F': 'Closing balance',
+    '60F': 'Opening balance', '64': 'Available balance', '23B': 'Bank operation code',
+    '32A': 'Value date, currency, amount', '33B': 'Instructed amount',
+    '50A': 'Ordering customer', '50F': 'Ordering customer', '50K': 'Ordering customer',
+    '52A': 'Ordering institution', '53A': 'Sender’s correspondent', '54A': 'Receiver’s correspondent',
+    '56A': 'Intermediary', '57A': 'Account with institution', '58A': 'Beneficiary institution',
+    '59': 'Beneficiary customer', '59A': 'Beneficiary customer', '59F': 'Beneficiary customer',
+    '70': 'Remittance information', '71A': 'Details of charges', '72': 'Sender to receiver information'
+  };
+  var TYPE_CODES = {
+    NTRF: 'Transfer', NCHG: 'Charges', NMSC: 'Miscellaneous', NCHK: 'Cheque',
+    NDDT: 'Direct debit', NFEX: 'Foreign exchange', NINT: 'Interest', NSEC: 'Securities'
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function fmtDate(yymmdd) {
+    if (!/^\d{6}$/.test(yymmdd)) return yymmdd;
+    return '20' + yymmdd.slice(0, 2) + '-' + yymmdd.slice(2, 4) + '-' + yymmdd.slice(4, 6);
+  }
+  function fmtAmount(raw) {
+    var n = parseFloat(raw.replace(/,/, '.'));
+    if (isNaN(n)) return raw;
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function parseBlocks(text) {
+    var blocks = {}, re = /\{(\d):/g, m;
+    while ((m = re.exec(text)) !== null) {
+      var depth = 1, i = re.lastIndex;
+      while (i < text.length && depth > 0) {
+        if (text[i] === '{') depth++;
+        else if (text[i] === '}') depth--;
+        i++;
+      }
+      blocks[m[1]] = text.slice(re.lastIndex, i - 1);
+      re.lastIndex = i;
+    }
+    return blocks;
+  }
+
+  function parseFields(block4) {
+    var fields = [];
+    var lines = block4.replace(/\r/g, '').split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (line === '-' || line.trim() === '') continue;
+      var fm = line.match(/^:([0-9]{2}[A-Z]?):(.*)$/);
+      if (fm) fields.push({ tag: fm[1], value: fm[2] });
+      else if (fields.length) fields[fields.length - 1].value += '\n' + line;
+    }
+    return fields;
+  }
+
+  function parse61(v) {
+    var m = v.match(/^(\d{6})(\d{4})?(R?[DC])([A-Z])?([\d,]+)([SNF][A-Z]{3})(.*)$/);
+    if (!m) return null;
+    var refs = (m[7] || '').split('//');
+    return {
+      valueDate: fmtDate(m[1]),
+      mark: m[3].indexOf('C') >= 0 ? 'C' : 'D',
+      reversal: m[3].charAt(0) === 'R',
+      amount: fmtAmount(m[5]),
+      type: TYPE_CODES[m[6]] || m[6],
+      ref: refs[0] || '', bankRef: refs[1] || ''
+    };
+  }
+
+  function renderIso(text) {
+    var doc = new DOMParser().parseFromString(text.trim(), 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) throw new Error('The XML is not well formed.');
+    var root = doc.getElementsByTagNameNS('*', 'Document')[0] || doc.documentElement;
+    var type = ((root.namespaceURI || '').match(/[a-z]{4}\.\d{3}\.\d{3}\.\d{2}/) || [])[0];
+    if (!type) throw new Error('No ISO 20022 namespace found on the Document element.');
+    var rows = '<dt>Type</dt><dd>ISO 20022 <code>' + esc(type) + '</code></dd>';
+    (function walk(el) {
+      if (el.children.length) {
+        for (var i = 0; i < el.children.length; i++) walk(el.children[i]);
+        return;
+      }
+      var value = el.textContent.trim();
+      if (!value) return;
+      var label = (el.parentElement ? el.parentElement.localName + ' / ' : '') + el.localName;
+      var ccy = el.getAttribute('Ccy');
+      rows += '<dt>' + esc(label) + '</dt><dd><code>' + esc((ccy ? ccy + ' ' : '') + value) + '</code></dd>';
+    })(root);
+    return '<div class="parsed-head"><dl>' + rows + '</dl></div>';
+  }
+
+  function render(text) {
+    var out = document.getElementById('mt-out');
+    try {
+      if (/^\s*</.test(text)) { out.innerHTML = renderIso(text); return; }
+      var blocks = parseBlocks(text);
+      if (!blocks['4'] && /^:\d{2}[A-Z]?:/m.test(text)) blocks['4'] = text;
+      if (!blocks['4']) throw new Error('No text block ({4: ... -}) found. An MT message carries its fields in block 4.');
+      var fields = parseFields(blocks['4']);
+      if (!fields.length) throw new Error('Block 4 contained no :tag: fields.');
+
+      var head = '<div class="parsed-head"><dl>';
+      if (blocks['1']) head += '<dt>{1}</dt><dd>Sender LT: <code>' + esc(blocks['1'].replace(/^F01/, '')) + '</code></dd>';
+      if (blocks['2']) head += '<dt>{2}</dt><dd>MT' + esc((blocks['2'].match(/\d{3}/) || ['?'])[0]) + (blocks['2'].charAt(0) === 'O' ? ' from <code>' + esc(blocks['2'].slice(14, 26)) : ' to <code>' + esc(blocks['2'].slice(4, 16))) + '</code></dd>';
+      var txns = [];
+      var lastTxn = null;
+      for (var i = 0; i < fields.length; i++) {
+        var f = fields[i];
+        if (f.tag === '61') {
+          lastTxn = parse61(f.value) || { raw: f.value };
+          txns.push(lastTxn);
+        } else if (f.tag === '86' && lastTxn) {
+          lastTxn.info = f.value;
+          lastTxn = null;
+        } else {
+          var name = TAG_NAMES[f.tag] || 'Field ' + f.tag;
+          head += '<dt>:' + esc(f.tag) + ':</dt><dd>' + esc(name) + ': <code>' + esc(f.value) + '</code></dd>';
+        }
+      }
+      head += '</dl></div>';
+
+      var table = '';
+      if (txns.length) {
+        table = '<div class="txn-table-wrap"><table class="txn"><thead><tr>' +
+          '<th>Value date</th><th>D/C</th><th>Amount</th><th>Type</th><th>Narrative</th></tr></thead><tbody>';
+        for (var j = 0; j < txns.length; j++) {
+          var t = txns[j];
+          if (t.raw) {
+            table += '<tr><td colspan="5"><code>' + esc(t.raw) + '</code> (non-standard :61: line)</td></tr>';
+            continue;
+          }
+          table += '<tr><td>' + esc(t.valueDate) + '</td>' +
+            '<td class="' + (t.mark === 'C' ? 'cr' : 'dr') + '">' + (t.reversal ? 'R' : '') + esc(t.mark) + '</td>' +
+            '<td class="amt ' + (t.mark === 'C' ? 'cr' : 'dr') + '">' + (t.mark === 'C' ? '+' : '−') + esc(t.amount) + '</td>' +
+            '<td>' + esc(t.type) + '</td>' +
+            '<td>' + esc(t.info || t.ref || '') + '</td></tr>';
+        }
+        table += '</tbody></table></div>';
+      }
+      out.innerHTML = head + table;
+    } catch (e) {
+      out.innerHTML = '<div class="parse-err">Couldn’t parse that: ' + esc(e.message) + '</div>';
+    }
+  }
+
+  function selectTab(tab) {
+    tab.parentNode.querySelectorAll('[role="tab"]').forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      t.getAttribute('aria-controls').split(' ').forEach(function (id) {
+        document.getElementById(id).hidden = !on;
+      });
+    });
+  }
+  document.querySelectorAll('.tabs [role="tab"]').forEach(function (tab) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var next = tab.nextElementSibling || tab.parentNode.firstElementChild;
+      selectTab(next);
+      next.focus();
+    });
+  });
+
+  function readPayment() {
+    function val(id) { return document.getElementById(id).value.trim(); }
+    var p = {
+      ref: val('g-ref'), date: val('g-date'), ccy: val('g-ccy').toUpperCase(), amt: val('g-amt').replace(/,/g, ''),
+      dn: val('g-dn'), da: val('g-da').replace(/\s/g, ''), db: val('g-db').toUpperCase(),
+      cn: val('g-cn'), ca: val('g-ca').replace(/\s/g, ''), cb: val('g-cb').toUpperCase(),
+      note: val('g-note'), chg: val('g-chg')
+    };
+    checkPayment(p);
+    return p;
+  }
+  function checkPayment(p) {
+    var bic = /^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/;
+    if (!p.ref || p.ref.length > 16 || /^\/|\/$|\/\//.test(p.ref)) throw new Error('Reference needs 1 to 16 characters, with no slash at either end and no double slash.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) throw new Error('Choose a value date.');
+    if (!/^[A-Z]{3}$/.test(p.ccy)) throw new Error('Currency must be a 3-letter code, such as USD.');
+    if (!/^\d{1,12}(\.\d{1,2})?$/.test(p.amt) || !(Number(p.amt) > 0)) throw new Error('Amount must be more than zero, with at most 2 decimals.');
+    if (!bic.test(p.db) || !bic.test(p.cb)) throw new Error('A BIC has 8 or 11 characters, such as DEMOUS33.');
+    if (!p.dn || !p.cn || !p.da || !p.ca) throw new Error('Fill in the name and account for both sides.');
+    [p.ref, p.dn, p.da, p.cn, p.ca, p.note].forEach(function (s) {
+      if (/[^A-Za-z0-9\/\-?:().,'+ ]/.test(s)) throw new Error('SWIFT text allows only plain letters, digits, spaces and / - ? : ( ) . , \' +');
+    });
+  }
+  function wrap35(s) {
+    var lines = [], line = '';
+    s.split(/\s+/).forEach(function (word) {
+      while (word.length > 35) {
+        if (line) { lines.push(line); line = ''; }
+        lines.push(word.slice(0, 35)); word = word.slice(35);
+      }
+      if (line && (line + ' ' + word).length > 35) { lines.push(line); line = word; }
+      else line = line ? line + ' ' + word : word;
+    });
+    if (line) lines.push(line);
+    if (lines.length > 4) throw new Error('That text does not fit in 4 lines of 35 characters.');
+    if (lines.some(function (l) { return /^[:\-]/.test(l); })) throw new Error('A line in a SWIFT message cannot start with a colon or hyphen.');
+    return lines.join('\n');
+  }
+  function buildMt103(p) {
+    var parts = p.amt.split('.');
+    var lt = function (bic, code) { return bic.slice(0, 8) + code + (bic.slice(8) || 'XXX'); };
+    return ['{1:F01' + lt(p.db, 'A') + '0000000000}{2:I103' + lt(p.cb, 'X') + 'N}{4:',
+      ':20:' + p.ref, ':23B:CRED',
+      ':32A:' + p.date.slice(2).replace(/-/g, '') + p.ccy + String(Number(parts[0])) + ',' + (parts[1] || ''),
+      ':50K:/' + p.da + '\n' + wrap35(p.dn),
+      ':59:/' + p.ca + '\n' + wrap35(p.cn)
+    ].concat(p.note ? [':70:' + wrap35(p.note)] : [], [':71A:' + p.chg, '-}']).join('\n');
+  }
+  function buildPain001(p) {
+    var amt = Number(p.amt).toFixed(2);
+    var acct = function (a) {
+      return /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(a) ? '<IBAN>' + a + '</IBAN>' : '<Othr><Id>' + esc(a) + '</Id></Othr>';
+    };
+    return ['<?xml version="1.0" encoding="UTF-8"?>',
+      '<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">',
+      '  <CstmrCdtTrfInitn>',
+      '    <GrpHdr>',
+      '      <MsgId>' + esc(p.ref) + '</MsgId>',
+      '      <CreDtTm>' + new Date().toISOString().slice(0, 19) + 'Z</CreDtTm>',
+      '      <NbOfTxs>1</NbOfTxs>',
+      '      <CtrlSum>' + amt + '</CtrlSum>',
+      '      <InitgPty><Nm>' + esc(p.dn) + '</Nm></InitgPty>',
+      '    </GrpHdr>',
+      '    <PmtInf>',
+      '      <PmtInfId>' + esc(p.ref) + '</PmtInfId>',
+      '      <PmtMtd>TRF</PmtMtd>',
+      '      <ReqdExctnDt><Dt>' + p.date + '</Dt></ReqdExctnDt>',
+      '      <Dbtr><Nm>' + esc(p.dn) + '</Nm></Dbtr>',
+      '      <DbtrAcct><Id>' + acct(p.da) + '</Id></DbtrAcct>',
+      '      <DbtrAgt><FinInstnId><BICFI>' + p.db + '</BICFI></FinInstnId></DbtrAgt>',
+      '      <ChrgBr>' + { SHA: 'SHAR', OUR: 'DEBT', BEN: 'CRED' }[p.chg] + '</ChrgBr>',
+      '      <CdtTrfTxInf>',
+      '        <PmtId><EndToEndId>' + esc(p.ref) + '</EndToEndId></PmtId>',
+      '        <Amt><InstdAmt Ccy="' + p.ccy + '">' + amt + '</InstdAmt></Amt>',
+      '        <CdtrAgt><FinInstnId><BICFI>' + p.cb + '</BICFI></FinInstnId></CdtrAgt>',
+      '        <Cdtr><Nm>' + esc(p.cn) + '</Nm></Cdtr>',
+      '        <CdtrAcct><Id>' + acct(p.ca) + '</Id></CdtrAcct>'
+    ].concat(p.note ? ['        <RmtInf><Ustrd>' + esc(p.note) + '</Ustrd></RmtInf>'] : [], [
+      '      </CdtTrfTxInf>', '    </PmtInf>', '  </CstmrCdtTrfInitn>', '</Document>']).join('\n');
+  }
+  function generate() {
+    var out = document.getElementById('gen-out'), err = document.getElementById('gen-err');
+    try {
+      var p = readPayment();
+      out.value = document.getElementById('g-type').value === 'mt103' ? buildMt103(p) : buildPain001(p);
+      err.hidden = true;
+    } catch (e) {
+      out.value = '';
+      err.textContent = e.message;
+      err.hidden = false;
+    }
+    document.getElementById('btn-roundtrip').disabled = !out.value;
+  }
+  var now = new Date();
+  document.getElementById('g-date').value = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  document.getElementById('btn-gen').addEventListener('click', generate);
+  document.getElementById('g-type').addEventListener('change', generate);
+  document.getElementById('btn-roundtrip').addEventListener('click', function () {
+    var text = document.getElementById('gen-out').value;
+    document.getElementById('mt-in').value = text;
+    render(text);
+    selectTab(document.getElementById('tab-parse'));
+    document.getElementById('tab-parse').focus();
+  });
+  generate();
+
+  document.getElementById('btn-sample').addEventListener('click', function () {
+    document.getElementById('mt-in').value = SAMPLE;
+    render(SAMPLE);
+  });
+  document.getElementById('btn-parse').addEventListener('click', function () {
+    render(document.getElementById('mt-in').value);
+  });
+})();
+</script>
+
+</body></html>
